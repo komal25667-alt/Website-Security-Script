@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scan Website</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="scan-container">
+
+    <h1>Website Security Scanner</h1>
+
+    <p>Enter a website URL to scan its security.</p>
+
+    <form action="/scan" method="POST" onsubmit="showloading()">
+        <div id="loading" style="display:none; text-align:center; margin-top:20px;">
+            <h3>scanning website...</h3>
+            <div class="loader"></div>
+            <p> please wait...</p>
+        </div>
+
+        <input
+            type="text"
+            name="url"
+            placeholder="https://example.com"
+            required
+        >
+
+        <br><br>
+
+        <button type="submit">
+            Scan Website
+        </button>
+
+    </form>
+
+</div>
+<script>
+    function showloading() {
+        document.getElementById("loading").style.display="block";
+    }
+</script>
+
+</body>
+</html>

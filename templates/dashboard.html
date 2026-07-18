@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet"
+    href="{{url_for('static',filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">Website Security Script</div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/scan">scan</a></li>
+            <li><a href="/history">History</a></li>
+            <li><a href="/profile">Profile</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </nav>
+    <div style="padding:40px;">
+        <h1>Dashboard</h1>
+        <h2>Welcome,{{ session["user"] }}</h2>
+        <div class="dashboard">
+          <div class="card">
+<h3>Total Users</h3>
+<h1>{{ total_users }}</h1>
+</div>
+<div class="card">
+<h3>Total Scans</h3>
+<h1>{{ total_scans }}</h1>
+</div>
+<div class="card">
+<h3>Average Score</h3>
+<h1>{{ avg_score }}</h1>
+</div>
+<div class="card">
+<h3>Secure Sites</h3>
+<h1>{{ secure_sites }}</h1>
+</div>
+</div>
+</div>  
+    </div>
+   <h2 style="margin-top:50px;">Recent Scans</h2>
+<table class="dashboard-table">
+    <tr>
+        <th>Website</th>
+        <th>Score</th>
+        <th>Date</th>
+        <th>Time</th>
+    </tr>
+    {% for row in recent_scans %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}/100</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<h2 style="margin-top:50px;">Project Statistics</h2>
+<div style="width:700px;margin:auto;">
+    <canvas id="barchart"></canvas>
+</div>
+<br><br>
+<h2 style="text-align:center;">Security Analysis</h2>
+<div style="width:400px; margin:auto;">
+    <canvas id="pieChart"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('pieChart');
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Secure Sites', 'Insecure Sites'],
+        datasets: [{
+            data: [
+                {{ secure_sites }},
+                {{ insecure_sites }}
+            ]
+        }]
+    }
+});
+</script>
+<script>
+    const bar = document.getElementById("barChart");
+    new Chart(bar,{
+        type:"bar",
+        data:{
+            labels:[
+                "Users",
+                "Scans",
+                "Secure Sites"
+            ],
+            datasets:[{
+                labels:"Statistics",
+                data:[
+                    {{ total_users}},
+                    {{ total_scans}},
+                    {{ secure_sites}}
+                ]
+            }]
+        }
+    });
+</script>
+<hr style="margin:50px 0;">
+<h2 style="text-align:center;">Recent Activity</h2>
+<div class="activity-box" >
+    {% for row in recent_scans %}
+    <div class="activity-items">
+        <h3>{{ row[0] }}</h3>
+        <p>
+            security scores:
+            <strong>{{ row[1] }}/100</strong>
+        </p>
+        <small>
+            {{ row[2] }} | {{row[3] }}
+        </small>
+    </div>
+    {% endfor %}
+</div>  
+</body>
+</html>

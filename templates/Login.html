@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body{
+            background:#0f172a;
+            font-family:arial;
+            color:white;
+        }
+        .box{
+            width:350px;
+            margin:80px auto;
+            background:white;
+            color:black;
+            padding:25px;
+            border-radius:10px;
+        }
+        input{
+            width:100%;
+            padding:10px;
+            margin:10px 0;
+        }
+        button{
+            width:100%;
+            padding:10px;
+            background:#2563eb;
+            color:white;
+            border:none;
+            cursor:pointer;
+        }
+        a{
+            color:#2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>Login</h2>
+        <form method="POST">
+            <input type="email"
+            name="email"
+            placeholder="Enter Email"
+            required>
+            <input type="password"
+            name="password"
+            placeholder="Enter password"
+            required>
+            <button type="submit">
+                Login
+            </button>
+        </form>
+        <br>
+        <p>
+            Don't have an account?
+            <a href="/register">register</a>
+        </p>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>learn security</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+    <div class="logo">Website Security Script</div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/dashboard">Dashboard</a></li>
+        <li><a href="/scan">Scan</a></li>
+        <li><a href="/history">History</a></li>
+        <li><a href="/profile">Profile</a></li>
+    </ul>
+</nav>
+<div class="container">
+<h1>Learn Website Security</h1>
+<div class="card">
+<h2>HTTPS</h2>
+<p>HTTPS encrypts communication between users and websites to protect sensitive data.</p>
+</div>
+<div class="card">
+<h2>Content Security Policy (CSP)</h2>
+<p>Helps prevent Cross-Site Scripting (XSS) attacks by controlling which resources the browser can load.</p>
+</div>
+<div class="card">
+<h2>X-Frame-Options</h2>
+<p>Protects websites from clickjacking attacks by preventing pages from being embedded in iframes.</p>
+</div>
+<div class="card">
+<h2>Strict-Transport-Security (HSTS)</h2>
+<p>Forces browsers to always use HTTPS when connecting to the website.</p>
+</div>
+<div class="card">
+<h2>X-Content-Type-Options</h2>
+<p>Stops browsers from MIME-type sniffing and helps prevent malicious file execution.</p>
+</div>
+</div>
+</body>
+</html>

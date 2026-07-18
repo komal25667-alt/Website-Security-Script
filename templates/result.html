@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Report</title>
+    <link rel="stylesheet" 
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div> class="result-container">
+    <h1>Website Security Report </h1>
+    <h2>{{ url }}</h2>
+    {% if result.error %}
+    <p>{{ result.error }}</p>
+    {% else %}
+    <div class="score-card">
+        <h2>security score</h2>
+        <div class="score">
+            {{ result.score }}/100
+        </div>
+        {% if result.score >= 75 %}
+<p class="good">Excellent Security</p>
+
+{% elif result.score >= 50 %}
+<p class="medium">Average Security</p>
+
+{% else %}
+<p class="poor">Poor Security</p>
+
+{% endif %}
+
+</div>
+
+<div class="info-grid">
+
+<div class="info-card">
+<h3>Status Code</h3>
+<p>{{ result.status }}</p>
+</div>
+
+<div class="info-card">
+<h3>HTTPS</h3>
+<p>{{ result.https }}</p>
+</div>
+
+<div class="info-card">
+<h3>Server</h3>
+<p>{{ result.server }}</p>
+</div>
+
+<div class="info-card">
+<h3>Response Time</h3>
+<p>{{ result.response_time }} sec</p>
+</div>
+
+</div>
+
+<h2>Security Headers</h2>
+
+<table>
+
+<tr>
+<th>Header</th>
+<th>Value</th>
+</tr>
+
+{% for key,value in result.headers.items() %}
+
+<tr>
+
+<td>{{ key }}</td>
+
+{% if value=="Not Found" %}
+
+<td style="color:red;">
+❌ {{ value }}
+</td>
+
+{% else %}
+
+<td style="color:lime;">
+✅ {{ value }}
+</td>
+
+{% endif %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+        <h2>Recommendations</h2>
+        <ul>
+            {% for key, value in result.headers.items() %}
+                {% if value == "Not Found" %}
+                    <li>
+                        Enable
+                        <b>{{ key }}</b>
+                        to improve website security.
+                        </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+        <br><br>
+
+<a href="/download?status={{result.status}}
+&https={{result.https}}
+&server={{result.server}}
+&response_time={{result.response_time}}
+&score={{result.score}}">
+
+    <button class="btn">
+        Download PDF Report
+    </button>
+
+</a>
+
+       {% endif %}
+       <br><br>
+    <a href="/scan" class="btn">
+        scan another website
+    </a>
+    </div>
+
+</body>
+</html>
